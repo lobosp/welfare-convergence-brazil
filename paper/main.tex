@@ -1,0 +1,832 @@
+\documentclass[final]{article}
+\usepackage[T1]{fontenc}
+\usepackage[top=2.0cm, bottom=2.0cm, left=2.0cm, right=2.0cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage{times}
+\usepackage{lastpage}
+\usepackage{indentfirst}
+\usepackage{color}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{mathtools, amsmath, amssymb, graphicx, enumerate, setspace}
+\usepackage{framed, listings}
+\usepackage{dcolumn}
+\usepackage{pdflscape}
+\usepackage{subfig, framed}
+\usepackage[toc]{appendix}
+\usepackage[portuguese, english]{babel}
+\usepackage{makecell}
+\usepackage{xcolor}
+\setcellgapes{1pt}\makegapedcells
+\usepackage{array}
+\usepackage{float}
+\usepackage{adjustbox}
+\usepackage[authoryear,round]{natbib}
+\usepackage{booktabs}
+\usepackage{threeparttable}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linktocpage = true,
+    citecolor = blue,
+    citebordercolor = white,
+    linkcolor=blue,
+    filecolor=magenta,
+    urlcolor=cyan,
+    pdftitle={Welfare convergence in the Brazilian States}
+}
+\usepackage[hyperpageref]{backref}
+
+\onehalfspacing
+\setlength{\parskip}{0.5em}
+
+\title{Welfare convergence in the Brazilian States}
+\author{}
+
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+In this paper, we examine whether living standards converge across Brazilian states when well-being is measured beyond GDP per capita. Using the consumption-equivalent welfare metric of \cite{jones2016beyond}, we construct state-level welfare indices for 2002, 2008, and 2017. The welfare measure aggregates consumption, leisure, life expectancy, and intertemporal inequality in consumption and leisure, and is computed relative to a benchmark state (São Paulo). Between 2002 and 2017, average welfare rose by 42.7\%, compared with 24.2\% for income per capita, implying that GDP growth substantially understates improvements in broader well-being. Both welfare and GDP per capita exhibit absolute $\beta$-convergence, but welfare converges markedly faster: the implied half-life is 27 years for welfare versus 51 years for GDP per capita. A component decomposition indicates that accelerated welfare convergence is driven primarily by declines in intertemporal consumption and leisure inequality and by increases in leisure. Because these components improve disproportionately in initially lagging states, they raise welfare growth relative to income, thereby accelerating welfare convergence beyond what income convergence alone would predict.
+\end{abstract}
+
+\textbf{\textit{Keywords:}} Welfare; Consumption; Convergence; GDP.
+
+\newpage
+
+% -------------------------------------------------------
+\section{Introduction}
+% -------------------------------------------------------
+
+\noindent 
+Do income and welfare converge across Brazilian states, and to what extent do trends in GDP per capita capture the evolution of broader living conditions? This paper addresses these questions by examining whether states that started 2002 with lower levels of well-being have grown faster than states with higher initial welfare\footnote{In the present paper, 'welfare' and 'well-being' are used interchangeably.}, and by comparing convergence in a comprehensive welfare measure with convergence in GDP per capita. Understanding these dynamics is crucial in a country marked by pronounced regional disparities in income and social indicators.
+
+Relying only on GDP per capita to assess living standards is problematic because it omits key dimensions of well-being. Income allows individuals to purchase goods and services and is positively correlated with self-reported happiness \citep{easterlin2001income}, but it does not directly account for longevity, leisure, or consumption. Brazil is a clear example: large gaps in life expectancy, access to public services, and labor-market conditions coexist with considerable income differences across states, yet these dimensions do not always move in the same direction across states \citep{manzi2023regional, genta2022panorama, diaz2017convergence}. A measure that aggregates these distinct dimensions can therefore provide a more accurate picture of the evolution of welfare and of its regional inequality.
+
+To address these issues, we adopt the consumption-equivalent welfare metric proposed by \cite{jones2016beyond}, which aggregates information on consumption, leisure, life expectancy, and intertemporal inequalities in consumption and leisure into a single welfare index. Using microdata from the Brazilian Household Budget Survey (Pesquisa de Orçamentos Familares - POF) and the Brazilian National Household Sample Survey (Pesquisa Nacional por Amostra de Domicílios - PNAD), together with mortality and macroeconomic data from IBGE and the Ministry of Finance, we construct a welfare index for each Brazilian state in 2002, 2008, and 2017, the years with available consumption data from POF. We then (i) document the evolution of welfare and GDP per capita across states; (ii) estimate absolute $\beta$-convergence for both variables; and (iii) decompose the difference between welfare and income growth into the contributions of life expectancy, the consumption share of income, leisure, and intertemporal inequality in consumption and leisure.
+
+In the standard neoclassical growth framework, convergence in GDP per capita follows from a dynamic system with a unique steady state. When economies share the same technology, preferences and population growth, but start with different capital stocks, then poorer economies grow faster and converge toward the same steady state \citep{solow1956contribution, barro1992convergence}. We extend this logic to a broader concept of well-being, evaluating convergence in terms of the representative agent’s lifetime utility rather than GDP alone. Income plays a central role in shaping the variables that enter the welfare measure. At a given saving rate and hours worked, higher income increases consumption and spending on health, sanitation, and safety. These investments improve health conditions, increase survival probabilities, and thereby extend life expectancy, so that individuals can consume more in each period and over a longer lifespan.
+
+On the production side, suppose all states share the same technology and preference parameters in the long run, and differ only in their initial stocks of physical capital. Under the usual assumptions of decreasing returns to reproducible factors, the model delivers a unique balanced-growth path. States that start with low capital, and therefore low consumption and shorter life expectancy, have lower initial welfare. Along the transition path, these states experience higher income growth, leading to faster growth in consumption and life expectancy and, hence, in welfare. This produces a $\beta$-convergence prediction for welfare that is analogous to the standard prediction for GDP per capita: the growth rate of welfare between two regions should be negatively related to its initial level when the regions share the same steady-state.
+
+An important implication of this framework is that the speed of welfare convergence need not coincide with the speed of income convergence. For example, mortality and health gaps may close more quickly (or more unevenly) than income gaps, and changes in consumption shares or consumption inequality can amplify or offset the welfare payoff from income growth. Conversely, structural differences or persistent policy heterogeneity can generate conditional welfare convergence: each state converges to its own long-run welfare level. Our empirical $\beta$-convergence estimates should be interpreted as a test of whether Brazilian states converge when well-being is measured more broadly than GDP per capita. Our decomposition exercises then clarify which components contribute most to the observed welfare convergence and how their relative importance shapes the overall pattern.
+
+Our database highlights the scale of regional disparities. In 2017, the Federal District’s income per capita was more than six times that of the poorest state (Maranhão), and their welfare gap was close to five. In light of this background, our main findings are threefold. First, between 2002 and 2017, average welfare rose substantially more than GDP per capita, implying that GDP growth understates improvements in broader well-being. Second, both welfare and GDP per capita exhibit absolute $\beta$ convergence, but welfare converges markedly faster than income. The implied half-life is about 27 years for welfare versus about 51 years for GDP per capita. This difference is robust to using the Least Absolute Deviations (LAD) estimation method instead of OLS. Faster welfare convergence indicates that broader welfare components compress cross-state disparities more rapidly than income alone, reinforcing the value of welfare-based metrics for assessing regional dynamics. Third, the decomposition shows that welfare converges faster largely because the non-income variables move in a convergence-enhancing direction: declines in intertemporal consumption and leisure inequality, and increases in leisure, account for most of the welfare-income growth wedge. Since these components improve more favorably in initially lagging states, they increase welfare growth relative to income and accelerate welfare catch-up beyond what income convergence alone would imply.
+
+The main convergence result is robust to alternative welfare specifications. We re-estimate the welfare measure using alternative values for the Value of a Statistical Life (VSL) and the intertemporal discount factor, and compare the baseline consumption-equivalent welfare index with Sen's Social Welfare Index. The estimated speed of welfare convergence remains above that of GDP per capita convergence in all specifications. Under the alternative parameter assumptions, the implied half-lives of welfare disparities range from approximately $23$ to $30$ years. Sen's Social Welfare Index also exhibits convergence, although at a slower pace than the Jones--Klenow welfare measure, with an implied half-life of about $43$ years. Overall, the robustness exercises indicate that faster welfare convergence is not driven by a specific calibration of the welfare model or by the choice of estimator.
+
+These findings relate to two strands of literature. The first concerns the measurement of welfare beyond GDP. Early contributions such as \cite{nordhaus1972economic} already argued for broader indicators, and more recent studies have incorporated inequality and non-market dimensions of well-being. \cite{jones2016beyond} formalize this agenda by deriving a welfare index from a model with consumption, leisure, and life expectancy, showing that cross-country differences in welfare can diverge from those suggested by GDP alone.
+
+The second strand is the large literature on income and welfare convergence across regions and countries, which typically finds conditional income convergence \citep{barro2016economic, miller2002total, mankiw1992contribution} and, more recently, convergence in specific welfare-related indicators such as life expectancy, education, and social spending \citep{rodriguez2015toward, alsasua2007eu, attia2007social, alonso1998convergence} or in specific economic sectors \citep{kinfemichael2019unconditional}. There is considerable evidence for $\beta$-convergence in spending ratios, particularly public social, health, and unemployment expenditures \citep{starke2008convergence}. \cite{soares2007determinants}, \cite{kenny2005we}, and \cite{neumayer2003beyond} report convergence across various indicators of well-being across countries, including life expectancy, educational attainment, and infrastructure, while \cite{royuela2015economic} reach similar conclusions using a regional-level dataset for Colombia.
+
+For Brazilian regions, \cite{lobo2020alem} apply \cite{jones2016beyond}’s approach for 2002 and 2008, but do not analyze welfare convergence. \cite{manzi2023regional} find slow economic convergence among Brazilian states and EU countries, while \cite{magalhaes2005spatial} and \cite{resende2016evaluating} show income convergence across all geographic levels in Brazil, with weak spatial spillovers and evidence of regional or club convergence. At the municipal level, \cite{diaz2017convergence} estimate convergence rates of 1.6\% (absolute) and 2.6\% (conditional), and \cite{gomes2019convergence} report convergence in income inequality, with most municipalities moving toward a lower Gini between 1991 and 2010.
+
+Our contribution is to bring these two bodies of literature together in the context of Brazilian states. To the best of our knowledge, this is the first study to estimate the Jones–Klenow welfare measure for Brazilian states in 2002, 2008, and 2017 and to directly compare the convergence properties of welfare and GDP per capita. By decomposing the wedge between welfare and income growth into its structural components, we also shed light on specific channels, particularly the reduction in intertemporal consumption and leisure inequalities and the increase in leisure. This provides a richer picture of regional convergence in Brazil and has direct implications for the design of policies to reduce welfare inequalities across states.
+
+Beyond this introduction, the paper is structured into four sections. The next section presents the model, economic parameters, and databases. The third section reports on the welfare and convergence results, while the next section brings the robustness exercises. Finally, the concluding section discusses the paper’s primary contributions and limitations.
+
+% -------------------------------------------------------
+\section{Methodology}
+% -------------------------------------------------------
+
+%\section{The main setup}
+\subsection{The main setup}
+
+\cite{jones2016beyond}'s methodology uses standard economics tools to measure welfare. They make two crucial hypotheses. First, they assume the presence of a single representative agent for each region. Second, they represent the agent's preferences using a utility function. These hypotheses are critical for evaluating and comparing welfare levels across regions and over time. In their model, individuals derive utility from consumption and leisure, both of which vary over time.
+
+In the model proposed by \cite{jones2016beyond}, the utility functions assign weights to the determinants of welfare. The utility level indicates how much agents value a particular situation, with utility levels typically listed in order of preference. Additionally, marginal utility determines the preference between two or more goods, reflecting the incremental satisfaction from consuming an additional unit of a good.
+
+The model has two types of utility: intertemporal ($U$) and instantaneous ($u$). The intertemporal utility function is the sum of instantaneous utility weighted by a discount factor ($B \in (0,1)$). Instantaneous utility is a function of consumption ($C$) and leisure ($\ell$) assigned to each individual in the household. To introduce uncertainty in the model,  each individual has a survival probability $S_{a}$, called a lottery, where $a$ denotes the age reached. Hence, $S_{a}$ is an additional intertemporal discount factor to $B$. Therefore, besides impatience, the representative agent evaluates their likelihood of survival in the future to determine their consumption trajectory.
+
+The lottery in this model reflects the economic reality the representative agent faces. As described by \cite{jones2016beyond}, the agent's birthplace dictates their life circumstances. The intertemporal utility function for the representative agent in locality $i$ is represented by:
+
+\begin{equation}
+U_i = E \sum_{a=1}^{100} B_{a} u(C_{a,i}, \ell_{a,i}) S_{a,i}    
+\label{eq:intertemporal_utility}
+\end{equation}
+
+For each location (state), a representative agent is assumed to exist. As part of the model's assumptions, all agents share the same preferences. Consequently, agents in different locations possess identical intertemporal ($U$) and instantaneous ($u$) utility functions, and discount factor $B$.
+
+\cite{jones2016beyond} employed two distinct types of instantaneous utility functions. The base case operates on the premise of additive separability between consumption and leisure, as depicted in Equation (\ref{eq:base_case}). In contrast, the general case diverges from this assumption, as illustrated in Equation (\ref{eq:general_case}). The primary implication from the consideration of the general case is the requirement for consumption (basket of goods) and leisure data to be derived from the same survey. This ensures consistency in the agent's choices regarding work and leisure time allocation.
+
+In the Brazilian states, estimating welfare using Equation (\ref{eq:general_case}) becomes unfeasible due to the distinct leisure and consumption data sources. Hence, we utilize the base case in this study, as outlined in Equation (\ref{eq:base_case}), which corresponds to the limit case of Equation (\ref{eq:general_case}) when the elasticity-of-substitution parameter $\gamma \xrightarrow[]{} 1$ and $c \xrightarrow[]{} 0$. When $c = 0$, this specification reduces to the constant-Frisch-elasticity functional form \citep{jones2016beyond}.
+
+The primary concern in using Equation (\ref{eq:base_case}) is that if preferences are non-separable ($\gamma$ far from $1$), welfare differences could be distinct for states where consumption and leisure systematically move together or in opposite directions, being the type of joint distribution that cannot be recovered when the variables are drawn from different surveys. Under non-separability, the utility value of a given consumption level depends on leisure and vice versa, so welfare also depends on the within-state joint distribution of ($C,\ell$). When $\gamma > 1$, leisure and market consumption are substitutes, i.e., the marginal utility of consumption is lower when leisure rises. As emphasized by \cite{hall2009reconciling}, this substitutability is consistent with the empirical pattern that market consumption often declines at retirement when individuals have more leisure time. On the other hand, if $\gamma < 1$, consumption and leisure are complements, so utility puts extra weight on having a balanced bundle. However, because our results indicate that convergence dynamics are driven primarily by intertemporal consumption and leisure inequality, and to a lesser extent by leisure itself, our qualitative conclusions are unlikely to be sensitive to this restriction.
+
+\begin{equation}
+    u(C, \ell) = \Bar{u} + \log(C) - \frac{\theta \epsilon}{1 + \epsilon } (1- \ell)^{\frac{1 + \epsilon}{\epsilon}}
+    \label{eq:base_case}
+\end{equation}
+\begin{equation}
+    u(C, \ell)  = \Bar{u} + \frac{(C + \underline{c})^{1 - \gamma}}{1 - \gamma}\bigg(1 + (\gamma -1) \frac{\theta \epsilon}{1 + \epsilon} (1- \ell)^{\frac{1+ \epsilon}{\epsilon}}\bigg)^{\gamma} - \frac{1}{1 - \gamma}
+    \label{eq:general_case}
+\end{equation}
+
+The term $\Bar{u}$ represents the agent's lifetime utility flow intercept. According to \cite{jones2016beyond}, this value represents "the monetary value of the remaining life" of an average individual from the reference location. In \cite{jones2016beyond}, the reference point was established as the monetary value estimate, accounting for uncertainty in consumption and leisure, of a 40-year-old individual residing in the reference region. The methodology employed to estimate the value of the remaining life is the Value of a Statistical Life (VSL), which quantifies people's willingness to pay for a reduction in the risk of death, as defined by \cite{arigoni2009willingness}.
+
+In Equation (\ref{eq:base_case}), the individual's selection of leisure ($\ell$) defines the labor supply, which is represented by $(1- \ell)$. The parameter $\theta$ represents the weight given to labor disutility. The term $\epsilon$ represents the elasticity of labor supply, known as the Frisch elasticity, the elasticity of hours worked to the wage. In Equation (\ref{eq:general_case}), $\gamma$ represents the elasticity of substitution between consumption and leisure.
+
+Applying Equation (\ref{eq:base_case}), we estimated the welfare of each Brazilian state, employing a consumption equivalent scale relative to the reference state ($ref$). In Equation (\ref{eq:lambda}), the consumption-equivalent welfare index incorporates the parameter $\lambda$ into the consumption of each period. This parameter is adjusted until the expected utility of the representative agent from state $i$ matches that of the representative individual from the reference state. Therefore, Equation (\ref{eq:condition_lambda}) specifies the condition under which the agent becomes indifferent regarding their choice of residency.
+
+\begin{equation}
+    U_i (\lambda_i) = E \sum_{a=1}^{100} B_a u(\lambda_i C, \ell) S_{a,i}
+    \label{eq:lambda}
+\end{equation}
+\begin{equation}
+    U_{ref} (\lambda_i) = U_i(1)
+    \label{eq:condition_lambda}
+\end{equation}
+
+Equation (\ref{eq:condition_lambda}) provides an insightful way to understand the consumption-equivalent welfare measure used in the present study. It portrays the utility derived from residing in the reference state, São Paulo, in the present study ($\lambda_{SP} = 1$), modified by the consumption-equivalent factor $\lambda_i$, until the point of indifference between living in states $ref$ and $i$. Therefore, this parameter captures the welfare difference between each state and São Paulo.
+
+To illustrate, consider a scenario where the consumption and leisure in states $ref$ and $i$ are identical, but the life expectancy in state $ref$ surpasses that of state $i$. In such a case, the utility of residing in state $ref$ exceeds that of state $i$. However, by reducing the consumption of the representative individual living in state $ref$ through the factor $\lambda_i$, we can make them indifferent between living in states $ref$ or $i$. This consumption-equivalent factor $\lambda_i$ represents the reduction in consumption in the reference state necessary to yield the same level of utility as living in state $i$. Thus, the condition $U_{ref}(\lambda_i) = U_i(1)$ represents the consumption-equivalent condition in this example. This particular instance illustrates how the consumption-equivalent welfare measure captures the value an individual assigns to life expectancy in terms of consumption.
+
+Utilizing Equation (\ref{eq:condition_lambda}), we can derive a closed-form solution for the consumption-equivalent measure. Let us examine the tuple {$j, a, i$}, where $j$ represents the individual in the sample, $a$ denotes their age, and $i$ their location of residence. Consider $\omega_{j,a,i}$ as the sample weight of individual $j$ residing in state $i$ at age $a$, and $N_{a,i}$ as the count of individuals aged $a$ living in state $i$. Assuming that population consumption and leisure align with the observed values in the sample for each age group and location, no assumptions are required regarding the population distribution of these variables. The weight term $\omega_{j,a,i}$ is normalized to fall within the interval $[0,1]$. Hence, we can express this as in Equation (\ref{eq:weighted_sample}):
+
+\begin{equation}
+    \Bar{\omega}_{j,a,i} = \frac{\omega_{j,a,i}}{\sum^{N_{a,i}}_{j= 1} \omega_{j,a,i}}
+    \label{eq:weighted_sample}
+\end{equation}
+
+The expected utility of the representative agent can be expressed as shown in Equation (\ref{eq:veil_ignorance}):
+
+\begin{equation}
+    U_i = \sum_{a= 1}^{100} B_a S_{a,i} \sum_{j=1}^{N_{a,i}} \Bar{\omega}_{j,a,i} u( c_{j,a,i} e^{ga}, \ell_{j,a,i})
+     \label{eq:veil_ignorance}
+\end{equation}
+
+Here, $S_{a,i}$ denotes the survival rate of the agent until age $a$ in locality $i$, and $e^{ga}$ denotes consumption growth from age $0$ to age $a$ when consumption grows at the constant exponential rate $g$. It is worth noting that the survival rate depends only on the agent's age, since the agent's location is already determined.
+
+Under the hypothesis of additive separability and following \cite{jones2016beyond}, we can attain an additive decomposition of welfare differences in terms of consumption equivalence:
+
+\begin{align*} 
+\log \frac{\lambda_i}{\Tilde{y}_i} & = \sum_a \Delta s_{a,i} u_{a,i}  & \textit{Life Expectancy} \\ 
+& + \log \frac{\Bar{c}_i}{c_{ref}} - \log \frac{y_{i}}{y_{ref}}  & \textit{Consumption Share} \\
+& + v(\Bar{\ell}_i) - v(\Bar{\ell}_{ref}) & \textit{Leisure} \\ 
+& + (E \log c_i - \log \Bar{c}_i) - (E \log c_{ref} - \log \Bar{c}_{ref}) & \textit{Consumption Inequality} \\ 
+& + (E v(\ell_i) - v(\Bar{\ell}_i)) - ( E v(\ell_{ref}) - v(\Bar{\ell}_{ref})) & \textit{Leisure Inequality}
+\end{align*}
+
+Where $\Tilde{y}_i$ is the ratio between income of locality $i$ and location $ref$: $\Tilde{y}_i \equiv \frac{y_i}{y_{ref}}$. In addition, $\Bar{c}_i$, $\Bar{\ell}_i$, $E\log c_i$, and $Ev(\ell_i)$ are the demographically-adjusted average consumption, leisure,  utility from consumption, and utility from leisure, respectively \footnote{For a detailed presentation of the model, see \cite{jones2016beyond} and \cite{lobo2020alem}.}. They are given by:
+
+\begin{equation}
+\bar{c}_i \equiv 
+\sum_a s_{a,\mathrm{ref}}
+\sum_{j=1}^{N_{a,i}}
+\bar{\omega}_{j,a,i} \, c_{j,a,i} \, e^{g a}
+\end{equation}
+
+\begin{equation}
+\bar{\ell}_i \equiv 
+\sum_a s_{a,\mathrm{ref}}
+\sum_{j=1}^{N_{a,i}}
+\bar{\omega}_{j,a,i} \, \ell_{j,a,i}
+\end{equation}
+
+\begin{equation}
+E[\log c_i] \equiv 
+\sum_a s_{a,\mathrm{ref}}
+\sum_{j=1}^{N_{a,i}}
+\bar{\omega}_{j,a,i} \,
+\log\!\left(c_{j,a,i} e^{g a}\right)
+\end{equation}
+
+\begin{equation}
+E[v(\ell_i)] \equiv 
+\sum_a s_{a,\mathrm{ref}}
+\sum_{j=1}^{N_{a,i}}
+\bar{\omega}_{j,a,i} \, v(\ell_{j,a,i})
+\end{equation}
+
+
+In this context, five distinct components contribute to the welfare assessment.
+
+i) Life Expectancy: This component reflects the welfare gained from increased years of life, translating into a greater flow of utility from consumption and leisure over time.
+
+ii) Consumption Share: This factor indicates the proportion of income allocated to consumption, a crucial determinant of welfare.
+
+iii) Leisure: Welfare derived from leisure stems from the inherent disutility of work and is indirectly quantified through the function $v(\ell)$.
+
+iv) Consumption Inequality: This aspect assesses the distribution of consumption over time for the same representative individual, highlighting the preference toward consumption smoothing.
+
+v) Leisure Inequality: Similarly, leisure inequality evaluates the distribution of leisure over time for the same representative individual, emphasizing the inclination for smoothing leisure over time.
+
+All these components have as the benchmark a reference location, which is the state of São Paulo. This comprehensive approach provides an understanding of welfare dynamics, accounting for various dimensions beyond income. The inequalities in consumption and leisure represent the dispersion of these variables over the lifetime of the representative agent. Unlike conventional measures of inequality, which evaluate distribution across individuals of all age cohorts, the focus here is on intertemporal inequality. In other words, if the representative agent experiences significant fluctuations in consumption (or leisure) levels over their lifetime, intertemporal inequality in these variables will be high, thereby adversely affecting well-being, since the representative agent prefers to smooth consumption and leisure over time \citep{angyridis2025costs, okubo2023model}. 
+
+The methodology proposed by \cite{jones2016beyond} allows us to estimate average welfare growth across different periods. We denote the welfare growth rate of state $i$ by $g_i$. Because annual data are not available, we compute the average growth rate between two observed years. For example, if welfare in state $i$ increased by 24\% between 2002 and 2008, this corresponds to an average annual growth rate of 4\%, using a simple arithmetic average. We can represent this using the following equation:
+
+
+\begin{equation}
+    g_{\lambda,i} \equiv \left(\frac{1}{T-t}\right) \cdot \ln \left(\frac{ \lambda_{i}^{T}}{\lambda_{i}^{t}}\right)
+    \label{eq:welfarevarition}
+\end{equation}
+
+In equation (\ref{eq:welfarevarition}), $t$ is the initial period, whereas $T$ denotes the final period.
+
+%\section{Structural parameters}
+\subsection{Structural parameters}
+The structural (exogenous) parameters pin down the representative agent's choices across the scenarios we analyze. For instance, the subjective discount factor captures the agent's impatience and therefore the weight placed on future consumption in lifetime utility. Likewise, the labor-disutility parameter governs the marginal cost of supplying labor and thus shapes the labor--leisure trade-off implied by the model. Finally, the Value of Statistical Life (VSL) assigns a monetary value to mortality-risk reductions, mapping changes in life expectancy into welfare units and thereby affecting the contribution of increases in life expectancy to overall welfare.
+
+We estimate the labor disutility parameter ($\theta$) by recalibrating the labor disutility using observed 2002 data, ensuring that the labor–leisure trade–off reflects observed changes in working hours over time, yielding an estimated value of 6.22. For the Value of Statistical Life (VSL), \cite{arigoni2009willingness} estimated a range for the municipality of São Paulo between US\$ 0.77 million and US\$ 6.1 millions. Our baseline value, $\text{VSL}$ US\$ 6.0 millions, falls within this interval and is consistent with \cite{jones2016beyond} and \cite{stivali2023valor}. We convert the value of life for a 40-year-old into Brazilian currency using the exchange rate from the Central Bank of Brazil.
+
+ We set the discount factor ($B$) to $0.99$, following \cite{jones2016beyond}, and adopt this calibration as our baseline. This value is also consistent with estimates for Brazil reported by \cite{ellery2003previdencia}. We estimate consumption growth using Brazilian data from the Brazilian Bureau of Geography and Statistics (IBGE), and we take the Frisch elasticity for Brazil from \cite{moura2015multiplicadores}.
+
+\input{tables/parametros.tex}
+
+%\section{Convergence}
+\subsection{Convergence}
+Convergence analysis is a primary method for assessing the evolution of well-being across locations over time. Within this framework, absolute convergence is a widely used approach in which the growth rate of welfare depends on its initial value. The following equation is used to test for the presence of convergence: 
+
+\begin{equation}
+    \ln \left( \frac{\lambda_{i}^{T}}{\lambda_{i}^{t}}\right) = \alpha_{1} + \alpha_{2} \ln(\lambda_{i}^{t}) + \varepsilon_{i}^{T}
+    \label{eq:convergence}
+\end{equation}
+
+In Equation (\ref{eq:convergence}), $t$ represents the initial period, while $T$ denotes the final one. Here, $\lambda_{i}^{T}$ stands for the welfare of state $i$ in year $T$, $\ln \left[ \frac{\lambda_{i}^{T}}{\lambda_{i}^{t}}\right]$ denotes the welfare growth rate, and $\alpha_{1}$ and $\alpha_{2}$ denote the intercept and slope, respectively. Particularly, $\alpha_{2}$ captures the presence of convergence, indicated by $\alpha_{2} < 0$. Lastly, the term $\varepsilon$ accounts for the random error component.
+
+We have determined the convergence speed parameter ($\beta$) using the methodology outlined in \cite{coulombe2000new} and \cite{barro1992convergence}. The equation governing the convergence speed is as follows:
+
+\begin{equation}
+ \ln \left( \frac{\lambda_{i}^{T}}{\lambda_{i}^{t}}\right) = \alpha_{1} -\left(1- e^{-\beta \cdot(T-t)}\right)\cdot\ln(\lambda_{i}^{t}) + \varepsilon_{\textit{i}}^{T}
+\label{convergence parameter}
+\end{equation}
+
+Equation~(\ref{convergence parameter}) assumes that all Brazilian states share the same steady state \citep{coulombe2000new}. Equation~(\ref{eq:convergence}) is estimated by ordinary least squares, where the coefficient on initial income, $\hat{\alpha}_{2}$, indicates whether poorer states grow faster than richer ones. A negative estimate of $\hat{\alpha}_{2}$ is consistent with convergence. The speed of convergence, $\beta$, is then recovered from $\hat{\alpha}_{2}$. The half-life, that is, the time required for the gap between a variable's current value and its steady-state value to be reduced by half, is given by $\ln(2)/\beta$. Since $\ln(2) \approx 0.693$, when $\beta$ is expressed as an annual percentage rate, the half-life can be approximated by $69/\beta$ \citep{romeradvanced}.
+
+
+The speed of convergence serves as a metric for assessing the rate at which a system evolves over time. A higher value of $\beta$ indicates faster convergence. Therefore, estimating $\beta$ provides information about the time horizon over which Brazilian states may move toward parity in living standards, conditional on the presence of convergence.
+
+%\section{Data}
+\subsection{Data}
+We categorize our data into two main groups. The first group comprises individual and household level data, including variables such as income, leisure hours, age, and consumption. The second group includes state level macroeconomic and demographic data, including the mortality rate, government transfers, GDP, and population. We use data for 2002, 2008, and 2017 in both groups, as these are the years for which the POF data is available.
+
+We compiled a summary detailing the source of all variables in Table \ref{Tab:var_source}. Work hours and consumption are from PNAD and POF, respectively. Survival rates were calculated utilizing mortality rates from IBGE, while GDP per capita data is also from IBGE. Data on government transfers and current expenditures of the states were obtained from the Ministry of Finance.
+
+\input{tables/var_source.tex}
+
+Leisure hours were computed as the difference between the total annual hours and the total hours worked within that year. Hours worked are self-reported by individuals in PNAD and correspond to those in primary, secondary, and other jobs. Since the dataset provides weekly working hours, we extrapolate total annual hours assuming 52 weeks per year. 
+
+Following \cite{jones2016beyond}, leisure is measured as the fraction of discretionary time not devoted to market work. Each individual $i$ faces a common time endowment of $H = 5{,}840$ annual hours, obtained by assuming 16 available hours per day (net of 8 hours of sleep) over a fixed 365-day calendar year ($H = 16 \times 365$), held constant across survey years to ensure comparability. Letting $h_{i}$ denote individual $i$'s total \emph{weekly} hours worked across all jobs, as reported in PNAD, the individual leisure share is
+
+\begin{equation}
+    \ell_{i} = \frac{H - 52\, h_{i}}{H}, \label{eq:leisure_norm}
+\end{equation}
+
+In equation (\ref{eq:leisure_norm}), the work hours is normalized to range between 0 and 1, so that $\ell_{i} \in [0,1]$, and variation in leisure across individuals reflects heterogeneity in hours worked, $h_{i}$. A common endowment $H$ is standard in the macroeconomic welfare literature and implies that differences in well-being attributable to leisure arise
+from how individuals allocate their time between work and leisure activities.
+
+The income data are from the POF and include all monetary income, government transfers, other resources, asset variations, and non-monetary income. Given Brazil's status as a developing country, non-monetary income constitutes a significant portion of household income and consumption for some households. The survival rate, derived from the IBGE Mortality Tables, is computed at ten-year intervals. Therefore, we estimated survival rates for 2002, 2008, and 2017 using data from 1980, 1990, 2000, and 2010.
+
+The full set of descriptive statistics is reported in the Appendix. The appendix tables present the state-level moments for 2002, 2008, and 2017, respectively, and provide the empirical inputs used to construct welfare and relative income measures and to implement the welfare decomposition.
+
+%\section{Consumption basket and hypothesis}
+\subsection{Consumption basket and hypothesis}
+
+The POF survey monitors approximately 59 thousand families, encompassing approximately 190 thousand individuals representing the Brazilian population. Participating families report items consumed on various frequencies, including daily, weekly, monthly, and annually.
+
+Household consumption data are annualized and weighted to ensure that individuals' consumption accurately reflects the entire Brazilian population. While the POF dataset provides detailed information on household consumption patterns, it is less detailed at the individual level. Because of this limitation, we employ the simple average household consumption per individual.
+
+The approach proposed by \cite{jones2016beyond} places significant emphasis on consumption variables, recognizing the consumption basket as a primary component of utility and, consequently, overall well-being. However, elaborating on this consumption basket is complex, given the amount of information in the POF survey. Its formulation hinges on certain assumptions that may constrain well-being calculations. For instance, considerations arise regarding the incorporation of expenditures on high-value-added items such as vehicles and real estate, which yield utility benefits over time. In such cases, the immediate spending may not accurately reflect the utility derived from the agent's consumption.
+
+In addition to individual consumption, another sensitive aspect of POF is categorizing types of expenses. The categories used in surveys across years vary, which demands careful analysis to ensure comparability of the consumption basket over time. However, despite efforts to maintain consistency, slight discrepancies in the consumption basket across periods cannot be eliminated, given the extensive range of consumption items, which is approximately 13 thousand. The primary concern regarding potential inconsistencies in the consumption baskets centers on the reallocation of the same product across categories or the omission of products recorded in previous surveys. The classification of consumption categories includes:
+
+\begin{itemize}
+ \item[(a)] Food: consumed inside and outside the home.
+\item[(b)] Housing: expenses with rent and taxes, among other expenses related to housing.
+\item[(c)] Clothing: acquisition of men's, women's, and children's clothing.
+\item[(d)] Transport: urban and rural transport and fuel costs.
+\item[(e)] Hygiene and personal care: personal beauty articles.
+\item[(f)] Health care: expenses with health insurance, medication, among others.
+\item[(g)] Education: expenses with books, school uniforms, and monthly fees.
+\item[(h)] Recreation and leisure: subscriptions to newspapers, travel, toys, etc.
+\item[(i)] Tobacco: tobacco for pipe, tobacco for cigarettes, and other articles for smokers.
+\item[(j)] Other expenses: family parties, condominium, and specialized services.
+\item[(k)] Other current expenses: pensions, labor expenses, social security, and taxes.
+\item[(l)] Increase in assets: acquisition of real estate, construction, renovations, among others.
+\item[(m)] Decrease in liabilities: payments of debts with personal and judicial loans.
+\item[(n)] Sporadic trips: sporadic trips to other municipalities.
+\end{itemize}
+
+As outlined by \cite{jones2016beyond}, expenditures associated with vehicle acquisition (for both transportation and leisure purposes) and expenses related to the acquisition, renovation, and improvement of properties were discarded from the composition of the consumption basket. Similarly, maintenance expenses were omitted. These exclusions were justified because the utility derived from the consumption of these goods unfolds over time. Moreover, since many of these assets were obtained in previous periods,  acquiring data on their prior purchases frequently becomes unfeasible. Consequently, there arises a necessity for a methodology aimed at estimating the average acquisition value and the ongoing utility flow of these assets, as suggested by \cite{krueger2006does}. 
+
+Excluding the durables mentioned above could shift relative welfare and welfare–income gaps if durables consumption (or the implied service flows from durables) differs markedly from nondurable and services consumption across states, that is, if states that look similar in nondurables/services are very different in durable ownership mentioned above, or vice versa. However, we expect the main growth and convergence results to be qualitatively robust because our basket already captures critical service components linked to durables, such as imputed rent for owner-occupied housing and ongoing vehicle-use costs (fuel, licensing, insurance), rather than the acquisition itself. Properly incorporating these durables would require additional modeling assumptions (e.g., service-flow imputation), which we leave for future work \footnote{\cite{barros2023welfare} were able to incorporate durable goods in their analysis for the United States because long time-series data are available, whereas comparable information is not available over a sufficiently long horizon in the Brazilian consumption dataset.}.
+
+Fuel expenses were included in the consumption basket because they reflect the utility of transportation at the time of consumption. Likewise, we considered costs associated with licensing, insurance, and other vehicle-related accessories. Expenses such as pension payments, legal salary deductions, and court-determined debts were omitted from the consumption basket as they do not directly affect utility. Similarly, we did not include payments for debt servicing, household-contracted credit, financial transactions related to savings, asset investments, or donations.
+
+The consumption basket encompasses expenditures on essentials such as food, clothing, housing (considering estimated rent for owned properties), public utilities (including electricity, water, and sewage), communication services, medical care, transportation, education, and cultural activities. Our consumption basket closely aligns with the one proposed by  \cite{jones2016beyond}.
+
+% -------------------------------------------------------
+\section{Results}
+% -------------------------------------------------------
+
+\subsection{Welfare Growth}
+
+Figure \ref{Fig:welfare_gdp_growth_02_17} plots, for each state and for the 2002-2017 period, welfare growth on the vertical axis against GDP per capita growth on the horizontal axis, always measured relative to São Paulo (SP). Observations above (to the right of) the zero line indicate states whose welfare (GDP per capita) grew faster than SP. Most states lie in the upper-right quadrant, indicating joint catch-up in welfare and income in relation to the reference state, consistent with a positive association between economic growth and welfare growth. 
+
+In addition, the dispersion of states indicates that similar GDP per capita catch-up can yield different welfare gains, because states differ in how income growth is converted into welfare through non-income terms. This region includes the frontier-growth states, most notably Piauí (PI) and Tocantins (TO), as well as the Center-West Region states of Mato Grosso (MT), Maranhão (MA) and Mato Grosso do Sul (MS), which combine substantial income catch-up with large welfare gains. A second informative set of states within the same quadrant lies high relative to their GDP performance, such as Alagoas (AL), Rio Grande do Norte (RN), and Rio Grande do Sul (RS), indicating that welfare improvements can be substantial even when GDP catch-up is only moderate.
+
+The upper-left quadrant of Figure \ref{Fig:welfare_gdp_growth_02_17} exhibits cases in which welfare grows faster than SP despite weaker relative GDP performance. The presence of such states indicates that welfare catch-up need not be tied to income catch-up when non-income margins improve sufficiently relative to the benchmark, as in Acre (AC) and Roraima (RR). The lower-left quadrant captures joint underperformance, exemplified by Distrito Federal (DF) and Rio de Janeiro (RJ). Finally, the absence of observations with positive relative GDP growth but negative relative welfare growth suggests that episodes of income catch-up are not accompanied by a fall in relative welfare.
+
+
+\begin{figure}[H]
+    \includegraphics[width=170mm]{figures/growth/welfare_growth_gdp_growth_02_17_v4.png}
+    \caption{Relation between 2002 - 2017 of welfare growth and GDP per capita growth}\label{Fig:welfare_gdp_growth_02_17}
+\end{figure}
+
+Three differences help explain why the welfare–GDP growth relationship across Brazilian states in Figure \ref{Fig:welfare_gdp_growth_02_17} is weaker than the cross-country pattern documented by \cite{jones2016beyond}. First, our decomposition shows substantial cross-state heterogeneity in the change of the welfare–income gap in the period. Using the 2002–2017 relative changes, the Federal District is the primary case of change, as its relative welfare declined by roughly 20 percent and its relative income declined by about 7 percent. In contrast, several poorer states exhibit a large positive increase, with welfare rising much faster than income. The evolution of the wedge, $\log(\lambda)$--$\log(\tilde y)$, reflects differential changes in its underlying components relative to São Paulo. Changes in the welfare--income gap were driven mainly by (i) relative declines in consumption and leisure intertemporal inequality and (ii) relative increases in leisure, while the life-expectancy and consumption-share components vary in sign and magnitude across states (see Table~\ref{delta_lambda_decomposition}).
+
+Second, in \cite{jones2016beyond}, welfare and income growth are closely aligned across countries because the “longevity correction” is generally positive and comparable across countries, and the remaining adjustments are smaller, yielding a relationship close to the 45-degree line except for a few notable cases. Third, our figure is anchored to a reference state: both welfare and GDP growth are plotted relative to São Paulo rather than in absolute terms, which alters the scatter geometry and amplifies deviations when states’ non-income margins and consumption shares deviate from the benchmark.
+
+Table \ref{Tab:lambad_over_years} displays the relative welfare levels of each state over the years in descending order based on the values of $\lambda^{2002}_i$. Welfare is measured relative to São Paulo in each corresponding year. The table also presents the absolute change, computed as $\lambda^{2017}_i - \lambda^{2002}_i$, and the percentage change between 2002 and 2017 relative to the initial 2002 level $((\lambda^{2017}_i - \lambda^{2002}_i)/\lambda^{2002}_i))$. Most states increased their relative welfare levels between 2002 and 2017. The Federal District (DF) and Rio de Janeiro (RJ) are exceptions to the general improvement in relative welfare. In 2002, DF’s welfare level was nearly twice that of the reference state, yet it fell to 159.5 by 2017. RJ also shows a slight deterioration, with welfare declining from $\lambda^{2002}_{RJ}=85.1$ to $\lambda^{2017}_{RJ}=84.0$. Espírito Santo (ES) and Amazonas (AM) exhibited small relative gains over the period.
+
+Several mid-to-high welfare states experienced substantial absolute gains, with strong improvements in the South and the Center-West. Santa Catarina (SC), for instance, increased from 70.3 to 88.1, a rise of 17.8 points \footnote{Points denote the change in welfare or income per capita of a state relative to the welfare or income per capita of the reference state.}. Rio Grande do Sul (RS) moved from 65.1 to 91.4 (+26.3 points), Paraná (PR) from 59.4 to 83.3 (+23.9), Mato Grosso (MT) from 55.3 to 83.1 (+27.8), and Mato Grosso do Sul (MS) from 54.6 to 84.4 (+29.8). In fact, RS, PR, MT, and MS rank among the five largest point increases in welfare over the period.
+
+In contrast, the largest percentage gains are concentrated among states that began the period with very low welfare levels. This pattern is particularly pronounced in the Northeast, which shows the largest percentage change in welfare across regions. Between 2002 and 2017, the region’s relative welfare rose by a simple average of about 14 points, corresponding to a simple average increase of roughly 53\%. Within the Northeast, Piauí, Maranhão, and Alagoas stand out. Piauí increased by 20.1 points (106.7\%), Maranhão by 13.4 points (65.2\%), and Alagoas by 16.0 points (63.5\%). Several other Northeastern states also registered relevant welfare gains. Even after considerable percentage gains, several Northeastern states remained at relatively low absolute levels in 2017. This indicates that, while the rate of improvement is higher in initially poorer states, the initial gaps were large enough that substantial disparities persist by the end of the period.
+
+Overall, these results point to a process of welfare convergence across Brazilian states. States with lower initial levels of $\lambda_i$ generally experienced larger percentage gains, while the state with the highest initial level, the Federal District, registered a relative decline. In addition, the increase in the average state-level welfare measure reported at the bottom of Table \ref{Tab:lambad_over_years} indicates that the group of states moved closer to the reference value of 100 over time, providing further evidence of welfare convergence during the period.
+
+\input{tables/lambda_over_years.tex}
+
+However, these variations represent relative growth compared to the reference state over time. To explore absolute changes in welfare, we adopt a different approach. We established the São Paulo Welfare Index in 2002 as the reference for assessing relative well-being. Consequently, shifts in welfare over time reflect absolute changes in the states' well-being.
+
+Table \ref{Tab:Lambda_2017_standard} reports the 2017 welfare index, $\lambda^{2017}$, and its decomposition, expressed relative to São Paulo’s 2002 welfare level. While relative income per capita ($\Tilde{y}$) is the strongest driver of these results, the term $\log \frac{\lambda}{\Tilde{y}}$ serves as a crucial indicator of how non-income factors, such as life expectancy, consumption shares, leisure, and inequality, amplify or diminish the welfare in relation to income. The mean $\lambda^{2017}$ is $76.6$, indicating that average welfare is well below the benchmark. The mean per capita income is $\tilde{y}^{2017}=64.4$, and the average wedge, $\log(\lambda^{2017}/\tilde{y}^{2017})$, is 0.21\footnote{0.21 means that the difference between $\lambda^{2017}$ and $\tilde{y}^{2017}$ is approximately 21 percentage points (p.p.).}. The positive wedge implies that, on average, non-income dimensions contribute positively to welfare, raising $\lambda$ above what would be predicted by the income component alone in relation to the reference state.
+
+State-level results reveal substantial heterogeneity in the extent to which relative income aligns with relative welfare. The Federal District (DF) combines high welfare with a high income component and exhibits a near-zero wedge, $\log(\lambda/\tilde{y})=-0.02$, indicating that its welfare advantage is proportional to its relative income. By contrast, several states with comparatively low $\tilde{y}$ display large positive wedges, implying that non-income factors contribute disproportionately to welfare. Acre (AC) is the most evident case, with $\tilde{y}^{2017}=40.8$ and $\lambda^{2017}=76.6$, corresponding to $\log(\lambda^{2017}/\tilde{y}^{2017})=0.63$. Similar, but smaller, wedges appear in Amapá (AP, 0.44), Roraima (RR, 0.42), Tocantins (TO, 0.36), Piauí (PI, 0.32), and Sergipe (SE, 0.31). In contrast, several relatively higher-welfare states in the South and Southeast display more modest wedges, such as Rio de Janeiro (0.03), São Paulo (0.04), Santa Catarina (0.08), Espírito Santo (0.09), and Paraná (0.09).
+
+The decomposition of the wedge in Table \ref{Tab:Lambda_2017_standard} explains which margins are quantitatively important. On average, life-expectancy differences play a limited role in shaping aggregate departures of welfare from $\tilde{y}$, although there is meaningful cross-state variation (e.g., -0.06 in RR, and 0.04 in DF and Santa Catarina). The consumption-share term, $C/Y$, is negative in the mean (-0.02) and tends to be negative among high-$\lambda$ states, such as in SC (-0.15), DF (-0.13), SP and RJ (-0.12), and PR and MT (-0.09), implying that this channel systematically reduces welfare relative to the benchmark in states with higher welfare and income. A subset of poorer states exhibits positive contributions from $C/Y$, most notably AC (0.29), RR (0.17), and AP (10), suggesting that differences in consumption shares can partially offset low $\tilde{y}$ in some states. The leisure component, $\ell$, is small in magnitude in the aggregate (0.01) and rarely exceeds 0.04 in absolute value, indicating that differences in leisure account for only a limited share of welfare–income wedges across states.
+
+In contrast, consumption inequality is a relevant factor explaining the wedge between relative welfare and income. The average contribution from consumption inequality is 0.19, with an additional 0.03 from leisure inequality. States with the largest positive wedges are also those with substantial consumption intertemporal inequality. For example, Acre’s wedge (0.63) is supported by a consumption inequality of 0.30, which accounts for almost half of the wedge. A similar pattern occurs in Amapá (0.44 wedge; 0.30 consumption inequality), Roraima (0.42; 0.27), Piauí (0.32; 0.25), Sergipe (0.31; 0.25), and Maranhão (0.29; 0.23). Overall, the evidence indicates that consumption inequality is a relevant factor in explaining the wedge between relative welfare and income, while leisure inequality is smaller but non-negligible and tends to reinforce this gap.
+
+In sum, the results in Table \ref{Tab:Lambda_2017_standard} indicate that income differences remain a major driver of welfare disparities, but that non-income factors, especially consumption inequality and consumption shares, are first-order in explaining why states with comparable $\tilde{y}$ display substantially different welfare levels. This evidence stresses the importance of incorporating non-income dimensions when characterizing regional welfare differences.
+
+
+\input{tables/lambda_2017_standard.tex}
+
+In Figure \ref{Fig:welfare_gdp_growth_standard_02_17}, both variables are measured in growth rates, using São Paulo in 2002 as the reference. The 45-degree line represents a hypothetical scenario where the increase in GDP per capita perfectly mirrors changes in states' well-being. In the figure, we see that most states lie above the dashed line, indicating their well-being has increased more than their income. The simple average welfare growth in the period was of 42.7\%, whereas their $\Tilde{y}$ average growth was 24.2\% \footnote{See Table \ref{delta_lambda_decomposition}.}.
+
+\begin{figure}[h]
+    \includegraphics[width=170mm]{figures/growth/lambda_diff_gdp_diff_02_17_v5.png}
+    \caption{Relation welfare growth and GDP per capita growth between 2002-2017 using São Paulo 2002 as reference state}\label{Fig:welfare_gdp_growth_standard_02_17}
+\end{figure}
+
+%\section{Welfare Convergence}
+\subsection{Welfare Convergence}
+In this section, we evaluate whether a convergence process exists by examining the relationship between the initial level of well-being and its growth over time. As detailed in the methodology section, we employ the $\beta$-absolute convergence analysis. We also conduct a convergence analysis considering GDP per capita\footnote{Here we measure GDP per capita growth as $\left(\tilde y^{2017}/\tilde y^{2002}\right)-1$, where $\tilde y$ is expressed relative to São Paulo in 2002, $\tilde y^{2002}_{SP}$.}.
+
+Convergence occurs when the income growth rate is negatively correlated with the initial income level. The growth rate of a variable should decrease as its initial value increases. Figure \ref{fig:ln_gdp_02_17} illustrates this relationship. Here, we observe a negative correlation between the income growth rate and the initial income level, indicating the presence of absolute income convergence. States with higher income per capita in 2002, such as the Federal District (DF), São Paulo (SP), Rio de Janeiro (RJ), and Espírito Santo (ES) exhibited lower relative income growth rates \footnote{The Federal District is excluded from the figure since its inclusion would compress the distribution of the other observations and reduce the readability of Figure \ref{fig:ln_gdp_02_17}.}. Conversely, states with lower initial income per capita, such as Piauí (PI), Maranhão (MA), Pará (PA), and Tocantins (TO), experienced higher growth rates of $\Tilde{y}$. 
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=170mm]{figures/growth/ln_gdp_diff_02_17_v2.png}
+    \caption{GDP per capita Convergence between 2002 and 2017}
+    \label{fig:ln_gdp_02_17}
+\end{figure}
+
+
+Table \ref{regression_lambda_02_17} reports the estimated coefficients on initial GDP per capita ($\alpha_{2,y}$) and initial welfare ($\alpha_{2, \lambda}$) for the 2002–2017 period, using both Ordinary Least Squares (OLS) and Least Absolute Deviations (LAD). All estimates are computed with robust standard errors (Huber–White). For GDP, the coefficient is approximately -0.19 in OLS and -0.18 in LAD, indicating a moderate convergence effect that is stable across estimators. For welfare, the coefficient is larger in absolute value, around -0.32 in OLS and in LAD, suggesting faster convergence in welfare than in GDP. 
+
+\input{tables/regression_absolute_convergence_02_17.tex}
+
+Figure \ref{fig:ln_lambda_02_17} depicts the relationship between the growth rate of well-being and its initial value\footnote{The Federal District is excluded since its inclusion would compress the distribution of the other observations and reduce the readability of Figure \ref{fig:ln_lambda_02_17}.}. The negative correlation suggests that states with lower initial well-being levels experienced higher rates of welfare growth. Several states that start from relatively high welfare levels, most prominently Santa Catarina (SC), Rio Grande do Sul (RS), and Paraná (PR), presented robust welfare growth, underscoring heterogeneity even at the top of the distribution. At the lower end, the poorest initial-welfare states, including Piauí (PI), Maranhão (MA), Alagoas (AL), and Ceará (CE), experienced substantial welfare growth.
+
+The dispersion around the fitted line is also informative. Deviations from the line indicate that initial welfare alone does not determine subsequent welfare growth. Some states lie above the convergence line, achieving higher welfare growth than their initial level would predict, such as Piauí (PI), Tocantins (TO), Mato Grosso do Sul (MS), Mato Grosso (MT), and Rio Grande do Sul (RS). Conversely, a subset of states lies below the fitted line, indicating that their welfare growth is weaker than the convergence relationship would suggest, including Sergipe (SE), Espirito Santo (ES), and Amazonas (AM).
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width = 170mm]{figures/growth/ln_lambda_diff_welfare_02_17_v1.png}
+    \caption{Welfare Convergence between 2002 and 2017}
+    \label{fig:ln_lambda_02_17}
+\end{figure}
+
+Analyzing the results in Table \ref{speed_convergence_02_17}, a noticeable contrast in the speed of convergence between income and welfare emerges. The speed of convergence for well-being was 2.57 percent per year, whereas for GDP per capita it was 1.36 percent, implying that GDP per capita would take about 51 years to achieve half-life convergence, whereas well-being would take roughly 27 years. Consequently, the convergence rate in terms of well-being significantly exceeded that of income. 
+
+Comparing OLS to LAD estimation methods, the coefficients and implied half-lives are almost unchanged. The LAD estimates yield only slightly smaller convergence coefficients ($\beta$) for both income and welfare, implying a marginally slower convergence rate. Therefore, the findings are robust and unlikely to be driven by outliers. 
+
+\input{tables/speed_convergence.tex}
+
+Table~\ref{delta_lambda_decomposition} reports, for each state, welfare growth and income growth between 2002 and 2017. The “Difference” column measures the welfare--income growth gap, that is, the difference between welfare growth and income growth in the period. This wedge is decomposed into changes in life expectancy, the consumption share $(C/Y)$, leisure $\ell$, and the intertemporal inequality terms for consumption and leisure.
+
+A first result is that the welfare--income growth gap is positive for all states except the Federal District. This means that, in almost every state, welfare grew faster than income over the period. The decomposition shows that the main driver of the average positive gap is the reduction in intertemporal consumption inequality. The consumption-inequality component is positive in every state and averages 15.5 percentage point (p.p.), accounting for most of the average welfare--income gap. Leisure and leisure inequality also contribute positively on average, with mean effects of 2.0 and 2.3 p.p., respectively. In contrast, the consumption-share term has a slightly negative average contribution, although its effect varies substantially across states. The life-expectancy term is close to zero on average, indicating that it contributes little to the average gap change in this decomposition.
+
+Acre (AC) exhibits the largest welfare--income gap variation. Its welfare growth was 54.2\%, while income growth was only 9.0\%, so welfare grew much faster than income. This gap change is driven by a combination of a positive consumption-share term, a large positive consumption-inequality component, and positive leisure-related terms for leisure and for leisure inequality. Alagoas (AL) also displays a large gap increase mainly due to the consumption-inequality component, and a positive consumption-share contribution. Tocantins (TO) has a considerable gap rise, with positive contributions from both the consumption-share term and the consumption-inequality term. These cases show that large welfare--income gaps arise when changes in consumption inequality, and consumption-share, in some cases.
+
+At the other end of the distribution, the Federal District is the only state with a gap reduction. In DF, the consumption-share term is negative, and it more than offsets the positive contributions from consumption inequality, life expectancy, leisure, and leisure inequality. 
+
+A third result is that high welfare growth does not necessarily imply a large welfare--income gap. Piauí (PI) has the highest welfare growth in the table, 83.9\%, but it also has the highest income growth, 61.4\%. As a result, its gap change is 22.6, which is positive and large but not among the largest. By contrast, some states have moderate welfare growth but large gaps variation because income growth was low. Amazonas (AM), for example, recorded welfare growth of 23.8\% and slightly negative income growth of -0.9\%, generating a gap change of 24.7. In this case, the gap is mainly explained by the reduction in the intertemporal consumption inequality.
+
+The table also reveals important regional differences. Many Northeastern states combine relatively high welfare growth with positive welfare--income gaps. Using simple averages across the Northeastern states in the table, welfare growth is about 52.9\%, income growth is about 30.2\%, and the average gap change is about 22.7. The main contributor to this gap variation is the reduction in the intertemporal consumption-inequality component.
+
+The Center-West shows a more heterogeneous pattern. Mato Grosso (MT) had high welfare growth and high income growth, but a small gap change, indicating that its welfare gains were closely aligned with income growth. Mato Grosso do Sul (MS) also had high welfare and income growth, with a gap change of 18.7, close to the national average. Goiás (GO) had a smaller gap change, while DF had the only negative gap vaiation. 
+
+Among richer states, São Paulo (SP), Rio de Janeiro (RJ), and DF all have strongly negative variation in consumption-share terms. In SP and RJ, the positive change in consumption-inequality component offsets much of this negative effect, keeping the welfare--income gap change positive. 
+
+Overall, the decomposition indicates that welfare grew faster than income in nearly all Brazilian states between 2002 and 2017. The main force behind this pattern was the reduction in intertemporal consumption inequality, supported by smaller positive contributions from leisure and leisure inequality. The consumption-share term worked in the opposite direction, on average, but its effect differed considerably across states. These results suggest that welfare gains over the period were not driven by income growth alone. They also reflected changes in the intertemporal consumption inequality and, to a lesser extent, changes in the leisure-related components.
+
+
+\input{tables/delta_ln_lambda.tex}
+
+
+\section{Robustness Check}
+
+This section assesses the sensitivity of the main results to alternative calibrations of the structural parameters and to an alternative welfare measure. Specifically, we re-estimate the welfare index under alternative values of the Value of Statistical Life (VSL) and the intertemporal discount factor ($B$), and complement the analysis with Sen's Social Welfare Index as an alternative summary measure of regional well-being ($SW$) following \cite{rodriguez2015toward}. Sen's welfare index (SW) is a composite measure of economic well-being that combines mean income with a measure of income inequality. It is typically expressed as:
+
+\begin{equation}
+\label{eq:sen_welfare}
+SW = \mu \times (1 - G)
+\end{equation}
+
+\noindent where $\mu$ denotes mean income and $G$ is the Gini coefficient. The intuition is straightforward: higher average income increases social welfare, while greater inequality reduces it. Therefore, two regions with the same mean income may exhibit different welfare levels if their income distributions differ.
+
+Comparing $SW$ with $\lambda$ is useful because both measures seek to summarize welfare beyond mean income alone, but they do so through fundamentally different approaches. The comparison therefore provides a robustness check. If $SW$ and $\lambda$ produce similar state rankings or high correlations, this suggests that the main welfare patterns identified through $\lambda$ are not merely an artifact of its richer structure, but reflect broader regularities that also appear under a simpler welfare measure. Conversely, discrepancies between $SW$ and $\lambda$ may indicate the empirical relevance of welfare dimensions that $SW$ does not capture, such as longevity, leisure, and intertemporal smoothing.
+
+In addition to $SW$, we consider two alternative ranges for the intertemporal discount factor ($B$). We adopted $B=0.96$, consistent with \cite{ellery2003previdencia}. To assess sensitivity to a lower degree of patience, we also re-estimate the results using a smaller discount factor, $B=0.90$, following \cite{issler_piqueira_2001}.
+
+ Considering the VSL, we replace the baseline value with estimates drawn from the Brazilian empirical literature, particularly those reported by Pereira et al. (2020) and by \cite{stivali2023valor}. While the former study estimates the VSL using compensating wage differentials in the Brazilian labor market, the IPEA study \citep{stivali2023valor} provides a meta-analysis that compiles and harmonizes multiple national estimates. Since the IPEA report presents a range of plausible values, we adopt the median and upper-bound estimates to evaluate the sensitivity of our welfare decomposition. Since the estimate reported in \cite{pereira2020valor} lies below IPEA’s lower-bound VSL, we adopt the \cite{pereira2020valor} value in place of the IPEA lower-bound.
+ 
+ In Table \ref{robust_parameters}, we present all parameters and their values used in the robustness check.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{4.4cm} >{\raggedright\arraybackslash}p{5.5cm}}
+\toprule
+Parameter & Values Tested & Data Source / Reference \\
+\midrule
+
+Labor disutility ($\theta$) 
+& Sen Social Welfare Index $(SW)$
+& Estimates are derived from the POF income dataset for 2002 and 2017. \\
+
+Discount factor ($B$) 
+& $B \in \{0.90,\,0.96\}$
+& Alternative intertemporal preference parameters \citep{ellery2003previdencia, issler_piqueira_2001}. \\
+
+Value of Statistical Life (VSL) 
+& $VSL\: IPEA = 5.5$; $VSL\: EE = 2.44$; $VSL\: Ceiling = 17.2$
+&  \cite{stivali2023valor} (IPEA) meta-analysis and  \cite{pereira2020valor}, \textit{Estudos Econômicos - (EE)}. \\
+
+\bottomrule
+\end{tabular}
+\caption{Robustness checks: welfare index, parameters varied, tested values, and data sources.}
+\label{robust_parameters}
+\end{table}
+
+Table \ref{tab:lambda_2017_robustness} reports the 2017 consumption-equivalent welfare levels ($\lambda^{2017}$) in relation to $\lambda_{SP}^{2002}$ across Brazilian states under the baseline calibration and a set of alternative parameter choices \footnote{Table~\ref{tab:welfare_income_wedges_2017} in the Appendix reports the welfare-income wedges for the $\lambda$ measures estimated under alternative parameter choices.}. In the baseline, the model uses a Discount Factor of 0.99 ($B$ = 99) from \cite{jones2016beyond}, estimates the labor disutility parameter $\theta$ from the Brazilian data for 2002 ($\theta$ 2002 = 6.22), and calibrates the intercept of lifetime utility using a Value of a Statistical Life of (VSL) of 6.00 following \cite{arigoni2009willingness}.
+
+
+The time-preference parameter $B$ governs the representative agent's impatience and, consequently, the weight assigned to utility flows occurring later in life. A lower $B$ implies steeper discounting, thereby reducing the relative importance of utility at older ages. While a decrease in $B$ lowers both $U_{\text{ref}}$ and $U_i$, these utilities do not decline in the same proportion. The reason is that states differ in their life expectancy, consumption and leisure time over the life cycle. Because these channels operate simultaneously and may offset one another, the net effect of lowering $B$ on $\lambda_i^{2017}$, and on the implied welfare comparison, is ambiguous, making it difficult to sign the direction of the change.
+
+Changes in VSL matter more than the discount-factor parameter because VSL pins down the lifetime-utility intercept, interpreted as the “monetary value of the remaining life” at the reference location, and therefore determines how differences in life expectancy translate into consumption-equivalent welfare. A higher VSL indicates that the model places more weight on the value of being alive, so differences in life expectancy become more important in welfare comparisons. If state $i$ exhibits lower life expectancy than the reference state, an increase in VSL strengthens the welfare weight assigned to the reference state's higher life expectancy. The indifference condition then requires a larger downward adjustment in reference consumption, implying a lower $\lambda_i$. Conversely, if state $i$ exhibits higher life expectancy than the reference state, a higher VSL strengthens the welfare weight assigned to state $i$'s life expectancy. Therefore, satisfying the indifference condition requires a larger upward adjustment in reference consumption, implying a higher $\lambda_i$.
+
+Under VSL IPEA (VSL = 5.5), with the results in Table \ref{tab:lambda_2017_robustness}, the changes relative to the baseline are moderate and fairly systematic. Several high-welfare states increase slightly (e.g., Federal District from $186.4$ to $203.4$, São Paulo from $116.0$ to $125.4$, Santa Catarina from $101.4$ to $112.3$), while a number of low-welfare states decline (e.g., Maranhão from $40.4$ to $34.3$), leaving rankings almost unchanged but mildly increasing dispersion. VSL Ceiling (VSL = 17.2) produces substantially greater heterogeneity, with sizable gains for some states, notably Federal District passing from  $186.4$ to $203.4$, and Santa Catarina with a gain of $50.1$ p.p., besides sizable declines for others (e.g., Roraima from $83.3$ to $45.3$, Rondonia from $65.7$ to $41.2$, and Amazonas from $68.2$ to $43.8$), consistent with VSL primarily affecting the scale and dispersion of $\lambda_i^{2017}$ through the survival channel. This occurs because a higher VSL increases the weight assigned to longevity differences in the welfare measure. As a result, states with higher life expectancy, which are more concentrated in the South and Southeast, experience larger welfare gains, whereas states with lower life expectancy, especially in the North and Northeast, lose ground. Taken together, these results indicate that VSL choices primarily affect the scale and dispersion of $\lambda^{2017}$, and only secondarily the relative positioning of states, with any rank changes concentrated among intermediate states rather than at the top or bottom of the distribution.
+
+The robustness exercises for the discount factor, $B$, in Table Table \ref{tab:lambda_2017_robustness}, show that the welfare results are very stable. Relative to the baseline, changing $B$ to 0.96 or 0.90 produces only small changes in the level and dispersion of welfare across states. The average welfare level increases from 76.56 in the baseline to 77.0 when $B = 0.96$, and to 78.1 when $B=0.90$. These changes are modest, indicating that the overall level of welfare is not sensitive to the choice of the discount factor. The dispersion of welfare across states also remains close to the baseline. The standard deviation is 30.75 in the baseline, 31.12 when $B = 0.96$, and 30.44 when $B=0.90$. Thus, alternative values of (B) only slightly change the welfare. This pattern is expected since $B$ is a common preference parameter applied uniformly across locations, so it mainly shifts the scale of the welfare measure rather than changing relative positions. Put differently, changing $B$ alters “how much the future counts” in welfare accounting, which changes the size of the reference consumption adjustment required for indifference, but it does not typically change which states are systematically above or below others.
+
+
+
+% Utility (Lambda) for 2017 - All Robustness
+
+\begin{table}[htb]
+\centering
+\normalsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+State & $\lambda$ Baseline & $\lambda$ VSL = 2.44 & $\lambda$ VSL = 5.5 & $\lambda$ VSL = 17.2 & $\lambda$ B = 0.96 & $\lambda$ B = 0.90 & SW \\
+\midrule
+DF & 186.36 & 190.15 & 203.36 & 262.92 & 186.82 & 184.82 & 167.48 \\
+SP & 115.98 & 118.08 & 125.38 & 157.69 & 117.45 & 116.99 & 131.16 \\
+RS & 105.98 & 107.69 & 113.58 & 139.25 & 107.22 & 107.07 & 133.06 \\
+SC & 101.44 & 103.85 & 112.32 & 151.57 & 102.37 & 101.45 & 131.15 \\
+MS & 98.90 & 99.08 & 99.66 & 101.90 & 100.10 & 101.19 & 116.40 \\
+RJ & 98.44 & 98.65 & 99.34 & 102.01 & 99.71 & 100.83 & 93.76 \\
+MT & 98.16 & 97.37 & 94.78 & 85.49 & 99.26 & 101.15 & 104.72 \\
+PR & 96.43 & 97.94 & 103.13 & 125.65 & 97.51 & 97.43 & 109.08 \\
+RR & 83.30 & 80.38 & 71.36 & 45.29 & 84.51 & 88.66 & 57.41 \\
+MG & 80.40 & 81.52 & 85.37 & 101.83 & 81.18 & 81.37 & 102.47 \\
+AC & 76.56 & 75.43 & 71.77 & 59.36 & 77.19 & 79.14 & 59.23 \\
+TO & 74.73 & 73.44 & 69.31 & 55.53 & 74.70 & 76.52 & 52.66 \\
+ES & 73.20 & 74.13 & 77.34 & 90.90 & 73.31 & 73.45 & 101.56 \\
+AP & 71.34 & 70.71 & 68.65 & 61.31 & 71.45 & 72.58 & 69.75 \\
+GO & 71.33 & 71.06 & 70.16 & 66.84 & 71.94 & 73.02 & 104.13 \\
+AM & 68.16 & 66.42 & 60.92 & 43.78 & 68.56 & 70.97 & 47.54 \\
+RO & 65.70 & 63.93 & 58.37 & 41.23 & 66.08 & 68.20 & 74.52 \\
+SE & 57.41 & 56.32 & 52.82 & 41.34 & 57.70 & 59.32 & 85.43 \\
+PE & 57.00 & 55.81 & 52.02 & 39.75 & 57.27 & 59.02 & 66.13 \\
+RN & 56.85 & 57.19 & 58.33 & 62.93 & 57.27 & 57.70 & 74.13 \\
+BA & 51.71 & 51.08 & 49.02 & 41.89 & 51.59 & 52.73 & 68.58 \\
+PA & 51.03 & 49.86 & 46.14 & 34.32 & 50.82 & 52.24 & 49.50 \\
+AL & 48.99 & 47.43 & 42.58 & 28.20 & 48.74 & 50.61 & 50.01 \\
+CE & 47.36 & 46.90 & 45.41 & 40.14 & 47.31 & 48.21 & 61.34 \\
+PI & 46.19 & 44.82 & 40.55 & 27.65 & 45.99 & 47.56 & 63.27 \\
+PB & 43.61 & 42.81 & 40.23 & 31.73 & 43.50 & 44.56 & 59.51 \\
+MA & 40.43 & 38.93 & 34.33 & 21.22 & 39.81 & 41.44 & 47.16 \\
+\midrule
+Average & 76.56 & 76.33 & 75.79 & 76.36 & 77.01 & 78.08 & 84.49 \\
+Standard Deviation & 30.75 & 31.91 & 36.03 & 54.33 & 31.12 & 30.44 & 32.17 \\
+Spearman Correlation & 1.000 & 0.996 & 0.985 & 0.927 & 0.999 & 0.999 & 0.750 \\
+Pearson Correlation & 1.000 & 1.000 & 0.993 & 0.951 & 1.000 & 0.999 & 0.853 \\
+\bottomrule
+\end{tabular}%
+}
+\caption{\label{tab:lambda_2017_robustness} Utility for 2017 ($\lambda^{2017}$) in relation to $\lambda_{SP}^{2002}$ -- All robustness parameters and the Social Welfare Index}
+\end{table}
+
+ Overall, the cross-state dispersion remains stable across specifications. Mean values vary only modestly across scenarios, and the standard deviations remain close to the baseline benchmark, indicating limited changes in the overall distribution of welfare levels. More importantly, both the Spearman rank correlations and Pearson correlations relative to the baseline are extremely high, generally close to 0.99 and never below 0.92, suggesting that alternative assumptions regarding discount factors, and the value of statistical life have small effects on the relative ranking of states. Taken together, these results indicate that the welfare ordering and the magnitude of cross-state differences are highly robust to the parameter choices considered in this exercise. 
+
+ Table~\ref{tab:lambda_2017_robustness} also presents results for the Sen-type welfare measure, $SW$, which reveals a distinct pattern from the consumption-equivalent specifications. Although $SW$ remains positively associated with the baseline $\lambda$, the correlations are weaker than those observed across the alternative $\lambda$. The Spearman correlation is 0.75, while the Pearson correlation is 0.85. These correlations indicate that $SW$ captures broad welfare patterns, but it also changes the ranking of states more than any of the alternative $\lambda$ specifications. 
+
+Several state-level differences are especially informative. Rio Grande do Sul, Santa Catarina, and São Paulo record substantially higher values under $SW$ than under the baseline $\lambda$. Their $SW$ values are 133.06, 131.15, and 131.16, respectively, compared with baseline $\lambda$ values of 105.98, 101.44, and 115.98. This suggests that the evolution of their income levels and income distributions from 2002 to 2017 are relatively favorable compared with their broader consumption-equivalent welfare positions.
+
+By contrast, Roraima, Acre, and Tocantins score substantially lower under $SW$ than under the baseline $\lambda$. Roraima falls from 83.3 under $\lambda$ to 57.4 under $SW$, Acre from 76.6 to 59.2, and Tocantins from 74.7 to 52.7. This indicates that these states experienced a worse evolution when welfare is measured only through mean income adjusted by income inequality. The case of Rio de Janeiro is noteworthy. Under the baseline $\lambda$, Rio de Janeiro ranks above Mato Grosso, Paraná, Minas Gerais, Espírito Santo, and Goiás. However, under $SW$, Rio de Janeiro falls below these states. The standard deviation of $SW$ is slightly higher than that of the baseline $\lambda$. This indicates that the Sen welfare measure produces a somewhat more dispersed welfare distribution across states. 
+
+Figure~\ref{fig:social_welfare_baseline} plots the Sen's welfare measure, $SW$, against the baseline consumption-equivalent welfare measure, $\lambda$, for all Brazilian states. The values refer to 2017 and are expressed relative to São Paulo in 2002. The figure shows a clear positive association, in which states with higher baseline $\lambda$ also tend to exhibit higher levels of $SW$. This indicates a consistency between the two welfare measures, despite their conceptual differences.
+
+Several states lie above the regression line, meaning that their $SW$ evolution in the period are higher than would be predicted by their baseline $\lambda$ levels. This pattern is visible for Rio Grande do Sul, Santa Catarina, São Paulo, Goiás, Espírito Santo, Minas Gerais, and Sergipe, for example. The opposite pattern is observed for states below the regression line, where $SW$ is lower than would be predicted by baseline $\lambda$, as in Rio de Janeiro, Roraima, Acre, Tocantins, Amazonas, and Pará.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=\textwidth]{figures/Social_Welfare_and_Baseline2.pdf}
+    \caption{Baseline $\lambda$ and Sen's Social Welfare $(SW)$}
+    \label{fig:social_welfare_baseline}
+\end{figure}
+
+The results of Table \ref{tab:regression_results} extends those reported in Table \ref{regression_lambda_02_17} by presenting the estimates for welfare measures constructed using alternative values of the $VSL$ and $B$, as well as $SW$, for the 2002--2017 period, using both Ordinary Least Squares (OLS) and Least Absolute Deviations (LAD). The table also presents the estimated coefficients on initial GDP per capita ($\alpha_{2,y}$) and initial baseline welfare ($\alpha_{2,\lambda}$) presented in Table \ref{regression_lambda_02_17} for comparison purposes.
+
+The robustness exercises of Table \ref{tab:regression_results} indicate that the estimated welfare convergence is not sensitive to alternative values of the $VSL$. Under OLS, the welfare convergence coefficient ranges from $-0.290$ to $-0.319$ across the alternative $VSL$ assumptions, while under LAD estimations it ranges from $-0.313$ to $-0.333$. The results are also robust to alternative values of the discount factor. Reducing $B$ from its baseline value of $0.99$ to $0.90$ increases the estimated convergence coefficient in absolute value. Under OLS, the coefficient changes from $-0.320$ in the baseline specification to $-0.363$ when $B=0.90$. A similar pattern is observed under LAD, where the coefficient changes from $-0.315$ in the baseline to $-0.346$, respectively.
+
+The Sen Social Welfare Index also provides evidence of convergence, although the result is weaker than that obtained with the Jones--Klenow welfare measure. The OLS estimate is negative and statistically significant at the one-percent level, with a coefficient of $-0.215$. By contrast, the LAD estimate is $-0.242$, with a robust standard error of $0.127$ and a $p$-value of $0.067$, indicating statistical significance only at the ten-percent level. 
+
+\begin{table}[htbp]
+\centering
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{3}{c}{Ordinary Least Squares} & \multicolumn{3}{c}{Least Absolute Deviations} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7}
+Variable & Coefficient & Rob. Std. Error & P$>|t|$ & Coefficient & Rob. Std. Error & P$>|t|$ \\
+\midrule
+$\alpha_2$, y2002 & -0.1849 & 0.0385 & 0.0000 & -0.1783 & 0.0524 & 0.0020 \\
+$\alpha_2$, $\lambda$2002 (Baseline) & -0.3202 & 0.0327 & 0.0000 & -0.3146 & 0.0748 & 0.0000 \\
+$\alpha_2$, $\lambda$2002 (VSL = 2.44) & -0.3191 & 0.0318 & 0.0000 & -0.3128 & 0.0755 & 0.0000 \\
+$\alpha_2$, $\lambda$2002 (VSL = 5.5) & -0.3084 & 0.0295 & 0.0000 & -0.3151 & 0.0693 & 0.0000 \\
+$\alpha_2$, $\lambda$2002 (VSL = 17.2) & -0.2902 & 0.0276 & 0.0000 & -0.3333 & 0.0619 & 0.0000 \\
+$\alpha_2$, $\lambda$2002 (B = 0.96) & -0.3365 & 0.0313 & 0.0000 & -0.3239 & 0.0724 & 0.0000 \\
+$\alpha_2$, $\lambda$2002 (B = 0.90) & -0.3632 & 0.0301 & 0.0000 & -0.3464 & 0.0700 & 0.0000 \\
+$\alpha_2$, $\lambda$2002 (Social Welfare) & -0.2146 & 0.0704 & 0.0050 & -0.2418 & 0.1265 & 0.0670 \\
+\bottomrule
+\end{tabular}
+}
+\caption{Regression results}
+\label{tab:regression_results}
+\end{table}
+
+
+Table~\ref{tab:convergence_half_life} reports the convergence parameters and half-lives implied by the estimated $\alpha_2$ coefficients in Table~\ref{tab:regression_results}. The table includes GDP per capita, the baseline welfare measure, welfare measures computed under alternative parameter assumptions, and Sen's Social Welfare Index. Across all specifications, welfare converges faster than GDP per capita. This pattern is stable across estimation methods and robust to alternative assumptions about $VSL$ and $B$.
+
+The robustness exercises based on alternative $VSL$ values indicate that the estimated speed of welfare convergence is only slightly affected by the change in monetary value of life. Under OLS, the convergence parameter ranges from $2.28\%$ to $2.56\%$ across the alternative $VSL$ assumptions, with implied half-lives between $27.7$ and $30.3$ years. Under LAD, the convergence parameter ranges from $2.50\%$ to $2.70\%$, with half-lives between $25.6$ and $27.7$ years.
+The results are also robust to alternative discount factors. Reducing $B$ from the baseline value of $0.99$ to $0.96$ raises the OLS convergence parameter from $2.57\%$ to $2.73\%$ and reduces the half-life from $26.9$ to $25.3$ years. When $B=0.90$, the OLS convergence parameter increases further to $3.01\%$, implying the shortest half-life in the table, $23$ years. The LAD estimates follow the same pattern. The convergence parameter rises from $2.52\%$ in the baseline specification to $2.83\%$ when $B=0.90$, with corresponding half-lives of $24.45$ years. Therefore, lower discount factors are associated with slightly faster welfare convergence.
+
+Sen's Social Welfare Index also points to convergence, although at a slower pace than the Jones--Klenow welfare measure. Under OLS, the convergence parameter for $SW$ is $1.61\%$, implying a half-life of $43.1$ years. Under LAD, the convergence parameter is $1.85\%$, with a half-life of $37.6$ years. Therefore, the half-lives associated with the Sen index are considerably longer than those obtained for the $\lambda$-based welfare measures, whose half-lives falls between approximately $23$ and $30$ years. 
+
+Sen's Social Welfare Index also indicates convergence, although at a slower pace than the Jones--Klenow welfare measure. Under OLS, the convergence parameter for $SW$ is $1.61\%$, implying a half-life of $43.1$ years. Under LAD, the convergence parameter is $1.85\%$, corresponding to a half-life of $37.6$ years. Thus, the half-lives associated with the Sen index are considerably longer than those obtained for the $\lambda$-based welfare measures, whose half-lives range from approximately $23$ to $30$ years.
+
+Therefore, the results show that faster welfare convergence is a robust feature of the data. The half-life of welfare disparities is consistently and substantially shorter than the half-life of GDP per capita across all specifications. This evidence indicates that the broader dimensions of well-being captured by the consumption-equivalent welfare measure converge more rapidly across Brazilian states than income alone.
+
+
+\begin{table}[htbp]
+\centering
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lcccc}
+\toprule
+& \multicolumn{2}{c}{Ordinary Least Squares} & \multicolumn{2}{c}{Least Absolute Deviations} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+Variable & Convergence Parameter ($\beta$) & Half-life & Convergence Parameter ($\beta$) & Half-life \\
+\midrule
+$\alpha_2$, y2002 & 1.36\% & 50.85 & 1.31\% & 52.95 \\
+$\alpha_2$, $\lambda$2002 (Baseline) & 2.57\% & 26.94 & 2.52\% & 27.52 \\
+$\alpha_2$, $\lambda$2002 (VSL = 2.44) & 2.56\% & 27.71 & 2.50\% & 27.71 \\
+$\alpha_2$, $\lambda$2002 (VSL = 5.5) & 2.46\% & 28.20 & 2.52\% & 27.47 \\
+$\alpha_2$, $\lambda$2002 (VSL = 17.2) & 2.28\% & 30.34 & 2.70\% & 25.64 \\
+$\alpha_2$, $\lambda$2002 (B = 0.96) & 2.73\% & 25.34 & 2.61\% & 26.57 \\
+$\alpha_2$, $\lambda$2002 (B = 0.90) & 3.01\% & 23.04 & 2.83\% & 24.45 \\
+$\alpha_2$, $\lambda$2002 (Social Welfare) & 1.61\% & 43.05 & 1.85\% & 37.56 \\
+\bottomrule
+\end{tabular}
+}
+\caption{Convergence parameters and half-lives}
+\label{tab:convergence_half_life}
+\end{table}
+
+\newpage
+% -------------------------------------------------------
+\section{Conclusion}
+% -------------------------------------------------------
+
+Assessing well-being entails a multifaceted approach. The pioneering methodology proposed by \cite{jones2016beyond} encompasses various factors such as life expectancy, leisure, consumption, and inequalities in both leisure and consumption, providing a comprehensive framework for evaluating well-being. In the present study, we adopted their methodology to examine welfare convergence among the Brazilian states.
+
+Our results indicate that, between 2002 and 2017, the well-being of Brazilian states increased by an average of 42.7\%. This growth rate was 18.5 percentage points higher than income growth, indicating a substantial difference. The main forces behind the gap between well-being and GDP per capita growth were declines in consumption inequality and leisure inequality, and increases in leisure time.
+
+Nearly all states witnessed an increase in welfare between 2002 and 2017, with the exception of the Federal District (DF). Some states saw remarkable growth in welfare. Notably, Piauí (PI), Tocantins (TO), Maranhão (MA), Alagoas (AL), and Ceará (CE), all of which experienced welfare increases of over 50\%. These states were all positioned towards the bottom of the relative welfare ranking in 2002. Moreover, Mato Grosso do Sul (MS), Mato Grosso (MT), Rio Grande do Sul (RS), and Paraná (PR), which held favorable positions at the outset, experienced significant growth in welfare during this period.
+
+Between 2002 and 2017, the states exhibited convergence in GDP per capita and welfare. Notably, the convergence rate for well-being surpassed that of GDP per capita. In our baseline estimates, the implied half-life is roughly 27 years for welfare versus 51 years for income, so disparities reduce more rapidly when evaluated through the broader welfare measure. Declines in intertemporal consumption and leisure inequality, together with increases in leisure, explain most of the welfare-income growth wedge. Importantly, these improvements are disproportionately large in initially lagging states, raising their welfare growth relative to income and accelerating welfare catch-up beyond what income convergence alone would predict. 
+
+These findings hold policy implications for narrowing regional welfare disparities. Faster welfare convergence suggests that convergence-enhancing forces outside income, especially sustained reductions in intertemporal inequality in consumption and leisure, can reduce welfare gaps beyond what income convergence alone would deliver. At the same time, the pace of welfare catch-up is not guaranteed, as it can slow or even stall if declines in consumption and leisure inequality dissipate and other welfare components do not improve enough to offset their contribution. Sustaining welfare convergence, therefore, requires policies that preserve and extend gains in health, while also strengthening the mechanisms that translate economic resources into consumption-equivalent well-being—so that improvements in living standards do not rely on a single, potentially transitory, channel.
+
+Our conclusions are robust to key calibration choices. Varying the Value of Statistical Life across estimates drawn from the Brazilian empirical literature, considering alternative discount factors, and replacing the baseline welfare index with Sen's Social Welfare Index all leave the main conclusions intact. Across all $\lambda$ specifications, the implied half-lives of welfare disparities remain between approximately $23$ and $30$ years, consistently well below the half-life of income disparities. Sen's Social Welfare Index also points to convergence, though at a more modest and less precisely estimated speed. The Spearman rank correlations between the baseline welfare ordering and all alternative $\lambda$ specifications exceed $0.92$, indicating that the cross-state welfare ranking is highly stable across parameter choices.
+
+Future research could develop methods to incorporate non-separability and durable service flows in the Brazilian context. Additionally, investigating the impact of various consumption categories on overall well-being would provide valuable insights. Furthermore, it would be appropriate to consider the effects of consumption inequality across individuals on welfare outcomes. Even within the current framework, our results underscore a simple but consequential point: regional convergence looks different once welfare is measured beyond GDP, and understanding the channels behind welfare catch-up is essential for evaluating and designing policies aimed at reducing spatial inequality in living standards.
+
+
+
+\bibliographystyle{apalike}
+\newpage
+\bibliography{references}
+
+
+
+\section{Declaration of generative AI and AI-assisted technologies in the writing process}
+
+During the preparation of this work, the authors used ChatGPT in order to revise the writing. After using this tool/service, the authors reviewed and edited the content as needed. In addition, we used AI to assist in R and Python programming. As before, all codes were revised by the authors. We take full responsibility for the content of the publication.
+
+\appendix
+\newpage
+\section{Appendix}
+
+In this section, we present the main descriptive statistics. Table 10 reports state-level moments for the 2002 data, Table 11 for 2008, and Table 12 for 2017. The variable $\bar{c}$ denotes average consumption per capita in each state--year, while $\bar{\ell}$ represents average labor supply (i.e., time allocated to work) at the state level. The term $\sigma(\log c)$ measures within-state consumption inequality, computed as the standard deviation of log consumption, and $\sigma(\ell)$ captures the dispersion of labor supply. \emph{Life Exp.} corresponds to life expectancy at birth, serving as a proxy for longevity and overall health conditions. The ratio $C/Y$ represents aggregate consumption relative to output and provides information on the composition of economic activity. Finally, \emph{PIB} (in 2010 BRL) denotes real gross domestic product expressed in constant 2010 prices to ensure comparability across years.
+
+
+
+\begin{table}[htb]
+\centering
+\large
+\begin{tabular}{lrrrrrrr}
+\toprule
+UF & $\bar{c}$ & $\bar{\ell}$ & $\sigma(\log c)$ & $\sigma(\ell)$ & Life Exp. & $C/Y$ & PIB R\$ 2010 \\
+\midrule
+DF & 3.613 & 0.864 & 0.954 & 0.194 & 75.60 & 1.568 & 102400477 \\
+SP & 1.763 & 0.858 & 0.919 & 0.202 & 74.11 & 1.414 & 985737843 \\
+RJ & 1.713 & 0.866 & 1.003 & 0.195 & 73.02 & 1.492 & 350143884 \\
+SC & 1.129 & 0.840 & 0.852 & 0.208 & 75.37 & 1.249 & 103501747 \\
+RS & 1.136 & 0.840 & 0.900 & 0.208 & 74.83 & 1.304 & 187784573 \\
+RR & 0.927 & 0.848 & 0.758 & 0.224 & 69.30 & 1.466 & 4544255 \\
+ES & 1.057 & 0.847 & 0.920 & 0.209 & 73.81 & 1.364 & 51386218 \\
+PR & 1.027 & 0.845 & 0.885 & 0.209 & 74.11 & 1.243 & 167625428 \\
+MT & 0.928 & 0.838 & 0.818 & 0.211 & 72.69 & 1.373 & 36457362 \\
+AP & 0.790 & 0.835 & 0.734 & 0.243 & 70.24 & 1.401 & 6028545 \\
+MS & 0.923 & 0.842 & 0.835 & 0.212 & 73.42 & 1.309 & 31232626 \\
+AM & 0.998 & 0.864 & 0.942 & 0.194 & 71.50 & 1.458 & 41971726 \\
+MG & 0.861 & 0.854 & 0.847 & 0.202 & 74.82 & 1.388 & 235703485 \\
+GO & 0.933 & 0.844 & 0.863 & 0.216 & 73.16 & 1.371 & 73385973 \\
+AC & 0.758 & 0.833 & 0.815 & 0.227 & 71.81 & 1.632 & 5644717 \\
+SE & 0.780 & 0.858 & 0.923 & 0.193 & 71.38 & 1.519 & 19629112 \\
+RO & 0.609 & 0.852 & 0.780 & 0.208 & 70.89 & 1.273 & 14186599 \\
+PE & 0.631 & 0.860 & 0.882 & 0.205 & 69.08 & 1.543 & 68497295 \\
+TO & 0.556 & 0.838 & 0.817 & 0.210 & 71.48 & 1.375 & 10111517 \\
+RN & 0.634 & 0.872 & 0.903 & 0.193 & 71.54 & 1.452 & 25773477 \\
+BA & 0.598 & 0.858 & 0.917 & 0.194 & 72.68 & 1.476 & 111786696 \\
+PA & 0.527 & 0.856 & 0.888 & 0.204 & 71.81 & 1.401 & 50309370 \\
+CE & 0.503 & 0.859 & 0.883 & 0.199 & 70.75 & 1.462 & 54558495 \\
+AL & 0.484 & 0.871 & 0.898 & 0.191 & 67.91 & 1.322 & 21917088 \\
+PB & 0.449 & 0.868 & 0.895 & 0.191 & 69.83 & 1.341 & 24216100 \\
+MA & 0.366 & 0.844 & 0.836 & 0.210 & 67.96 & 1.452 & 30251558 \\
+PI & 0.326 & 0.850 & 0.818 & 0.198 & 68.93 & 1.444 & 13531196 \\
+\bottomrule
+\end{tabular}
+\caption{State-level statistics – 2002}
+\end{table}
+
+\newpage
+
+\begin{table}[htb]
+\centering
+\large
+\begin{tabular}{lrrrrrrr}
+\toprule
+UF & $\bar{c}$ & $\bar{\ell}$ & $\sigma(\log c)$ & $\sigma(\ell)$ & Life Exp. & $C/Y$ & PIB R\$ 2010 \\
+\midrule
+DF & 2.215 & 0.859 & 0.875 & 0.193 & 76.75 & 0.914 & 128336690 \\
+SP & 1.648 & 0.850 & 0.825 & 0.198 & 76.11 & 1.154 & 1212990401 \\
+RJ & 1.461 & 0.860 & 0.872 & 0.195 & 74.50 & 1.091 & 440146349 \\
+ES & 1.391 & 0.847 & 0.904 & 0.199 & 75.79 & 1.186 & 83880124 \\
+SC & 1.240 & 0.839 & 0.860 & 0.206 & 76.94 & 1.099 & 141342265 \\
+RS & 1.204 & 0.844 & 0.833 & 0.200 & 76.15 & 1.223 & 221337839 \\
+PR & 1.149 & 0.843 & 0.849 & 0.202 & 75.95 & 1.167 & 216048481 \\
+AM & 1.031 & 0.854 & 0.763 & 0.200 & 71.70 & 1.274 & 55983487 \\
+MT & 1.097 & 0.843 & 0.816 & 0.205 & 73.50 & 1.174 & 57248522 \\
+RR & 0.978 & 0.836 & 0.687 & 0.213 & 70.33 & 1.484 & 5633645 \\
+AP & 0.847 & 0.851 & 0.650 & 0.210 & 72.87 & 1.330 & 8087004 \\
+MS & 1.020 & 0.843 & 0.781 & 0.203 & 74.57 & 1.171 & 42142149 \\
+AC & 0.818 & 0.852 & 0.634 & 0.196 & 72.70 & 1.544 & 7458515 \\
+MG & 0.921 & 0.849 & 0.825 & 0.197 & 76.00 & 1.167 & 324167934 \\
+GO & 0.963 & 0.843 & 0.847 & 0.206 & 74.04 & 1.215 & 95895193 \\
+SE & 0.841 & 0.869 & 0.764 & 0.184 & 72.21 & 1.398 & 24920895 \\
+TO & 0.771 & 0.842 & 0.706 & 0.199 & 72.49 & 1.451 & 14097770 \\
+RO & 0.783 & 0.855 & 0.755 & 0.192 & 71.34 & 1.204 & 20112223 \\
+RN & 0.696 & 0.859 & 0.743 & 0.198 & 74.46 & 1.331 & 33624650 \\
+PA & 0.624 & 0.855 & 0.791 & 0.196 & 72.06 & 1.335 & 70925188 \\
+BA & 0.608 & 0.861 & 0.817 & 0.187 & 73.25 & 1.290 & 141563564 \\
+PE & 0.563 & 0.866 & 0.786 & 0.197 & 71.54 & 1.243 & 81928632 \\
+PB & 0.536 & 0.871 & 0.802 & 0.187 & 71.94 & 1.328 & 31286787 \\
+CE & 0.498 & 0.854 & 0.744 & 0.197 & 72.96 & 1.239 & 70295249 \\
+AL & 0.479 & 0.873 & 0.807 & 0.186 & 70.27 & 1.197 & 25902817 \\
+PI & 0.424 & 0.851 & 0.714 & 0.195 & 70.72 & 1.448 & 18853050 \\
+MA & 0.456 & 0.861 & 0.835 & 0.190 & 69.83 & 1.350 & 44135435 \\
+\bottomrule
+\end{tabular}
+\caption{State-level statistics – 2008}
+\end{table}
+
+
+\begin{table}[htb]
+\centering
+\large
+\begin{tabular}{lrrrrrrr}
+\toprule
+UF & $\bar{c}$ & $\bar{\ell}$ & $\sigma(\log c)$ & $\sigma(\ell)$ & Life Exp. & $C/Y$ & PIB R\$ 2010 \\
+\midrule
+DF & 2.949 & 0.867 & 0.874 & 0.182 & 76.29 & 1.239 & 149750007 \\
+SP & 1.740 & 0.857 & 0.790 & 0.190 & 75.94 & 1.252 & 1297732717 \\
+RS & 1.472 & 0.851 & 0.693 & 0.192 & 75.74 & 1.333 & 259006660 \\
+SC & 1.425 & 0.853 & 0.749 & 0.190 & 76.60 & 1.218 & 169666714 \\
+MS & 1.428 & 0.855 & 0.722 & 0.191 & 74.23 & 1.360 & 58986736 \\
+RJ & 1.489 & 0.871 & 0.808 & 0.182 & 74.19 & 1.254 & 410967755 \\
+MT & 1.450 & 0.860 & 0.752 & 0.189 & 73.09 & 1.294 & 77619318 \\
+PR & 1.420 & 0.858 & 0.759 & 0.189 & 75.71 & 1.291 & 257922233 \\
+RR & 1.142 & 0.868 & 0.626 & 0.182 & 69.94 & 1.669 & 7407092 \\
+MG & 1.100 & 0.862 & 0.686 & 0.189 & 75.59 & 1.364 & 352694706 \\
+AC & 0.962 & 0.886 & 0.580 & 0.170 & 72.38 & 1.892 & 8733873 \\
+TO & 1.013 & 0.878 & 0.640 & 0.175 & 72.15 & 1.558 & 20871388 \\
+ES & 1.067 & 0.867 & 0.761 & 0.182 & 75.63 & 1.279 & 69391489 \\
+AP & 0.898 & 0.880 & 0.604 & 0.174 & 73.18 & 1.566 & 9473662 \\
+GO & 1.079 & 0.858 & 0.741 & 0.189 & 73.59 & 1.289 & 117456666 \\
+AM & 0.995 & 0.884 & 0.756 & 0.167 & 71.16 & 1.468 & 57055373 \\
+RO & 0.945 & 0.871 & 0.717 & 0.183 & 70.86 & 1.327 & 26628324 \\
+SE & 0.761 & 0.891 & 0.656 & 0.172 & 71.83 & 1.447 & 24912101 \\
+PE & 0.798 & 0.893 & 0.716 & 0.173 & 71.62 & 1.409 & 111130165 \\
+RN & 0.755 & 0.892 & 0.681 & 0.172 & 74.72 & 1.393 & 39350011 \\
+BA & 0.724 & 0.888 & 0.718 & 0.175 & 72.77 & 1.398 & 164437171 \\
+PA & 0.756 & 0.875 & 0.737 & 0.182 & 71.48 & 1.378 & 94989539 \\
+AL & 0.669 & 0.913 & 0.718 & 0.156 & 70.49 & 1.446 & 32340532 \\
+CE & 0.653 & 0.886 & 0.716 & 0.173 & 72.99 & 1.348 & 90515884 \\
+PI & 0.603 & 0.896 & 0.642 & 0.165 & 70.63 & 1.449 & 27760002 \\
+PB & 0.627 & 0.887 & 0.756 & 0.174 & 71.99 & 1.368 & 38181725 \\
+MA & 0.537 & 0.901 & 0.685 & 0.163 & 69.90 & 1.422 & 54792846 \\
+\bottomrule
+\end{tabular}
+\caption{State-level statistics – 2017}
+\end{table}
+
+\begin{table}[htb]
+\centering
+\footnotesize
+\begin{tabular}{lccccccc}
+\toprule
+State & $\lambda_{\text{Base}}$ & $W_{\lambda,\text{Base}}$ & $W_{\lambda,\text{VSL}=2.44}$ & $W_{\lambda,\text{VSL}=5.5}$ & $W_{\lambda,\text{VSL}=17.2}$ & $W_{\lambda,B=0.96}$ & $W_{\lambda,B=0.90}$ \\
+\midrule
+DF & 186.36 & -0.02 & 0.00 & 0.06 & 0.32 & -0.02 & -0.03 \\
+SP & 115.98 & 0.04 & 0.06 & 0.12 & 0.35 & 0.05 & 0.05 \\
+RS & 105.98 & 0.18 & 0.20 & 0.25 & 0.45 & 0.19 & 0.19 \\
+SC & 101.44 & 0.08 & 0.10 & 0.18 & 0.48 & 0.09 & 0.08 \\
+MS & 98.90 & 0.16 & 0.16 & 0.17 & 0.19 & 0.17 & 0.18 \\
+RJ & 98.44 & 0.03 & 0.04 & 0.04 & 0.07 & 0.05 & 0.06 \\
+MT & 98.16 & 0.09 & 0.08 & 0.05 & -0.05 & 0.10 & 0.12 \\
+PR & 96.43 & 0.09 & 0.10 & 0.16 & 0.35 & 0.10 & 0.10 \\
+RR & 83.30 & 0.42 & 0.38 & 0.26 & -0.19 & 0.43 & 0.48 \\
+MG & 80.40 & 0.22 & 0.23 & 0.28 & 0.45 & 0.23 & 0.23 \\
+AC & 76.56 & 0.63 & 0.62 & 0.57 & 0.38 & 0.64 & 0.66 \\
+TO & 74.73 & 0.36 & 0.34 & 0.28 & 0.06 & 0.36 & 0.38 \\
+ES & 73.20 & 0.09 & 0.10 & 0.14 & 0.31 & 0.09 & 0.09 \\
+AP & 71.34 & 0.44 & 0.43 & 0.40 & 0.29 & 0.44 & 0.46 \\
+GO & 71.33 & 0.06 & 0.06 & 0.04 & 0.00 & 0.07 & 0.08 \\
+AM & 68.16 & 0.23 & 0.20 & 0.11 & -0.22 & 0.23 & 0.27 \\
+RO & 65.70 & 0.14 & 0.11 & 0.02 & -0.33 & 0.15 & 0.18 \\
+SE & 57.41 & 0.31 & 0.29 & 0.23 & -0.02 & 0.31 & 0.34 \\
+PE & 57.00 & 0.23 & 0.21 & 0.14 & -0.13 & 0.23 & 0.26 \\
+RN & 56.85 & 0.27 & 0.27 & 0.29 & 0.37 & 0.28 & 0.28 \\
+BA & 51.71 & 0.22 & 0.21 & 0.17 & 0.01 & 0.22 & 0.24 \\
+PA & 51.03 & 0.15 & 0.13 & 0.05 & -0.25 & 0.14 & 0.17 \\
+AL & 48.99 & 0.28 & 0.25 & 0.14 & -0.27 & 0.27 & 0.31 \\
+CE & 47.36 & 0.20 & 0.19 & 0.16 & 0.03 & 0.20 & 0.22 \\
+PI & 46.19 & 0.32 & 0.29 & 0.19 & -0.19 & 0.32 & 0.35 \\
+PB & 43.61 & 0.17 & 0.15 & 0.09 & -0.15 & 0.17 & 0.19 \\
+MA & 40.43 & 0.29 & 0.25 & 0.12 & -0.36 & 0.27 & 0.31 \\
+\midrule
+Average & 76.56 & 0.21 & 0.20 & 0.17 & 0.07 & 0.21 & 0.23 \\
+Standard deviation & 30.75 & 0.14 & 0.14 & 0.12 & 0.27 & 0.14 & 0.15 \\
+\bottomrule
+\end{tabular}
+\caption{Welfare-income wedges across Brazilian states, 2017}
+\label{tab:welfare_income_wedges_2017}
+\end{table}
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=\textwidth]{figures/comparison_across_states.pdf}
+    \caption{Comparison of different $\lambda$s, $SW$ and GDP per capita across states}
+    \label{fig:comparison_across_states}
+\end{figure}
+
+\end{document}

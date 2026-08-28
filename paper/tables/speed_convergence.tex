@@ -1,0 +1,23 @@
+% Preamble (make sure you have this)
+% \usepackage{adjustbox}
+
+\begin{table}[ht]
+\centering
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{l|cc|cc}
+\hline
+ & \multicolumn{2}{c|}{\textbf{Ordinary Least Squares}} 
+ & \multicolumn{2}{c}{\textbf{Least Absolute Deviations}} \\
+\hline
+ & \textbf{Convergence Parameter ($\beta$)} & \textbf{Half-life}
+ & \textbf{Convergence Parameter ($\beta$)} & \textbf{Half-life} \\
+\hline
+\textbf{GDP}     & 1.36\% & 50.85 years & 1.31\% & 52.95 years \\
+
+\hline
+\textbf{Welfare} & 2.57\% & 26.94 years & 2.52\% & 27.52 years \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\caption{\label{speed_convergence_02_17} Speed and Half-life of convergence for GDP per capita and Welfare between 2002--2017}
+\end{table}
